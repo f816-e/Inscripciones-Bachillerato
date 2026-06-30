@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preinscripción Bachillerato</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f4c81">
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Segoe UI',sans-serif;
+    }
+    body{
+        background:linear-gradient(135deg,#0f4c81,#2b79c2);
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:20px;
+    }
+    .container{
+        width:1100px;
+        background:white;
+        border-radius:20px;
+        padding:30px;
+        box-shadow:0 10px 30px rgba(0,0,0,.2);
+    }
+    .header{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        margin-bottom:20px;
+    }
+    .logo-area{
+        display:flex;
+        align-items:center;
+        gap:15px;
+    }
+    .logo-placeholder{
+        width:100px;
+        height:100px;
+        border:3px dashed #0f4c81;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:#0f4c81;
+        font-weight:bold;
+        text-align:center;
+        padding:10px;
+    }
+    .school-info h1{
+        color:#0f4c81;
+        font-size:28px;
+    }
+    .school-info h2{
+        color:#444;
+        font-size:16px;
+    }
+    .school-info p{
+        color:#777;
+    }
+    .folio{
+        text-align:right;
+        color:#0f4c81;
+        font-weight:bold;
+    }
+    .progress{
+        margin:25px 0;
+    }
+    .progress-bar{
+        width:100%;
+        height:10px;
+        background:#ddd;
+        border-radius:20px;
+        overflow:hidden;
+    }
+    .progress-fill{
+        width:33%;
+        height:100%;
+        background:#0f4c81;
+        transition:.4s;
+    }
+    .step-title{
+        text-align:center;
+        margin-bottom:20px;
+        color:#0f4c81;
+    }
+    .form-section{
+        display:none;
+    }
+    .form-section.active{
+        display:block;
+    }
+    .form-grid{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:15px;
+    }
+    .input-group{
+        display:flex;
+        flex-direction:column;
+    }
+    .input-group label{
+        margin-bottom:5px;
+        font-weight:600;
+    }
+    .input-group input,
+    .input-group select,
+    .input-group textarea{
+        padding:12px;
+        border:1px solid #ccc;
+        border-radius:10px;
+        font-size:15px;
+    }
+    .input-group input:focus,
+    .input-group select:focus,
+    .input-group textarea:focus{
+        outline:none;
+        border-color:#0f4c81;
+    }
+    .full{
+        grid-column:span 2;
+    }
+    .buttons{
+        margin-top:25px;
+        display:flex;
+        justify-content:space-between;
+    }
+    button{
+        border:none;
+        padding:12px 25px;
+        border-radius:10px;
+        cursor:pointer;
+        color:white;
+        font-size:15px;
+        font-weight:bold;
+    }
+    .next{
+        background:#0f4c81;
+    }
+    .back{
+        background:#777;
+    }
+    .finish{
+        background:#28a745;
+    }
+    .info-grid{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:15px;
+    }
+    .info-card{
+        background:#f5f7fb;
+        padding:15px;
+        border-radius:12px;
+        border-left:5px solid #0f4c81;
+    }
+    .info-card strong{
+        display:block;
+        color:#0f4c81;
+        margin-bottom:5px;
+    }
+    .success{
+        display:none;
+        text-align:center;
+        padding:50px;
+    }
+    .success i{
+        font-size:70px;
+        color:#28a745;
+        margin-bottom:20px;
+    }
+    .success h2{
+        color:#28a745;
+    }
+    .logo-real{
+        width:100px;
+        height:100px;
+        object-fit:contain;
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Área del logo y la información de la escuela -->
+            <div class="logo-area">
+                <div class="logo-placeholder">
+                    <img src="./img/escudo-de-Puebla-1.jpg" alt="Logo Bachillerato" class="logo-real">
+                </div>
+                <div class="school-info">
+                    <h1>BACHILLERATO GENERAL OFICIAL</h1>
+                    <h2>RAFAEL MORENO VALLE</h2>
+                    <p>Periodo de Inscripción 2026</p>
+                </div>
+            </div>
+            <div class="folio">
+                Folio: PRE-2026-0001
+            </div>
+        </div>
+            <!-- Barra de progreso -->
+        <div class="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <form id="formulario">
+            <!-- PASO 1 -->
+            <div class="form-section active" id="paso1">
+                <h2 class="step-title">Datos del Alumno</h2>
+                    <div class="form-grid">
+                    <div class="input-group">
+                        <label><i class="fa fa-user"></i>Nombre</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Apellido Paterno</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Apellido Materno</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Celular</label>
+                        <input type="tel" name="celular" maxlength="10" minlength="10" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Correo</label>
+                        <input type="email" name="correo" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Edad</label>
+                        <input type="number" name="edad" min="14" max="25" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Promedio</label>
+                        <input type="number" name="promedio" step="0.1" min="0" max="10" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Grado Escolar</label>
+                        <select name="grado_escolar" required>
+                            <option value="">Seleccione</option>
+                            <option>3° de Secundaria (Concluido)</option>
+                            <option>3° de Secundaria (En proceso)</option>
+                            <option>Secundaria Abierta</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Grupo</label>
+                        <select name="grupo" required>
+                            <option value="">Seleccione</option>
+                            <option>Grupo A</option>
+                            <option>Grupo B</option>
+                            <option>Grupo C</option>
+                            <option>Grupo D</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <div>
+                        
+                    </div>
+                    <button type="button" class="next" onclick="siguiente(1)">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- PASO 2 -->
+            <div class="form-section" id="paso2">
+                <h2 class="step-title">Datos del Tutor</h2>
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" name="nombre_tutor" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Ocupación</label>
+                        <input type="text" name="ocupacion_tutor" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Teléfono Casa</label>
+                        <input type="tel" name="telefono_casa" maxlength="10" minlength="10" required>
+                    </div>
+
+                    <div class="input-group full">
+                        <label>Dirección</label>
+                        <input type="text" name="direccion" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Teléfono Emergencia</label>
+                        <input type="tel" name="telefono_emergencia" maxlength="10" minlength="10" required>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="back" onclick="regresar(1)">Regresar</button>
+                    <button type="button" class="next" onclick="siguiente(2)">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- PASO 3 -->
+            <div class="form-section" id="paso3">
+                <h2 class="step-title">Datos de la Escuela</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <strong>Escuela</strong>
+                        Bachillerato General Oficial Rafael Moreno Valle
+                    </div>
+
+                    <div class="info-card">
+                        <strong>Nivel Educativo</strong>
+                        Bachillerato
+                    </div>
+
+                    <div class="info-card">
+                        <strong>CCT</strong>
+                        21EBH0061M
+                    </div>
+
+                    <div class="info-card">
+                        <strong>Turno</strong>
+                        Vespertino
+                    </div>
+
+                    <div class="info-card">
+                        <strong>Teléfono</strong>
+                        2754328549<br>2754328839
+                    </div>
+
+                    <div class="info-card">
+                        <strong>Correo</strong>
+                        Sin registro
+                    </div>
+
+                    <div class="info-card" style="grid-column:span 2;">
+                        <strong>Dirección</strong>
+                        Los Angeles, 74790 Tulcingo de Valle, Puebla, México
+                    </div>
+
+                    <div class="info-card">
+                        <strong>Director</strong>
+                        Rogelio Campos Lozano
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="back" onclick="regresar(2)">Regresar</button>
+                    <button type="submit" class="finish">Finalizar</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="success" id="success">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>¡Inscripción realizada correctamente!</h2>
+            <p>Gracias por completar el proceso de inscripción.</p>
+        </div>
+
+    </div>
+
+<script>
+    const fill=document.getElementById("progressFill");
+
+    function siguiente(num){
+    const actual=document.getElementById("paso"+num);
+    const campos=actual.querySelectorAll("input,select");
+
+        for(let campo of campos){
+            if(!campo.checkValidity()){
+                    campo.reportValidity();
+                    return;
+                }
+            }
+            actual.classList.remove("active");
+            document.getElementById("paso"+(num+1)).classList.add("active");
+
+        if(num===1){
+            fill.style.width="66%";
+        }else{
+            fill.style.width="100%";
+        }
+    }
+
+    function regresar(num){
+        document.getElementById("paso"+(num+1)).classList.remove("active");
+        document.getElementById("paso"+num).classList.add("active");
+        if(num===1){
+            fill.style.width="33%";
+        }else{
+            fill.style.width="66%";
+        }
+    }
+
+    document.getElementById("formulario").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    document.getElementById("formulario").style.display="none";
+    document.querySelector(".progress").style.display="none";
+    document.getElementById("success").style.display="block";
+
+    });
+
+    //SERVICE WORKER
+    if("ServiceWorker" in navigator){
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("service-worker.js")
+            .then(() => { 
+                console.log("Service Worker registrado correctamente");
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+        })
+    }
+
+</script>
+
+</body>
+</html>
